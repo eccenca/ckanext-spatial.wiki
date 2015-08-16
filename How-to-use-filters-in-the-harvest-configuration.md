@@ -141,3 +141,5 @@ To filter out the properties from the result set you can use "PropertyIsNotEqual
 ]
 }
 ```
+
+The use cases above cover all implement constraints, other possible constraints can be found following the link: [owslib.fes source](https://github.com/geopython/OWSLib/blob/master/owslib/fes.py)

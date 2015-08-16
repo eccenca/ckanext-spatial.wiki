@@ -11,3 +11,5 @@ To filter out only datasets related to Leipzig, specify the following configurat
 ]
 }
 ```
+
+![Harvest Configuration Example](https://dl.dropboxusercontent.com/u/4882345/CkanHarvestConfiguration.png)

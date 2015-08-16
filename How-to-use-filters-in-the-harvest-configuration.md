@@ -155,7 +155,7 @@ The following configuration will filter all the datasets which has "gmd:CI_Respo
     "type": "PropertyIsEqualTo",
     "propertyname": "gmd:organisationName",
     "literal": "Stadt Leipzig, Amt für Geoinformation und Bodenordnung"
-  },
+  }
 ]
 }
 ```

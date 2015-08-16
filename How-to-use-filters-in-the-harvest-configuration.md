@@ -116,3 +116,28 @@ To filter by bounding box use the following configuration. We filter Leipzig by 
 ]
 }
 ```
+
+To filter out the properties from the result set you can use "PropertyIsNotEqualTo". The following config filters out CSW records with dc:identifier "d9304ca2-b58a-4b26-b5c9-210950e686c3" and "aa59d080-dc23-4e26-8d29-d2f8b659cb9f". Received 633 out of 2268 CSW records.
+
+```
+{
+"constraints": [
+  [{
+    "type": "BoundingBox",
+    "LowerCorner": "12.24398 51.243069",
+    "UpperCorner": "12.55773 51.450062"
+  },
+  {
+    "type": "PropertyIsNotEqualTo",
+    "propertyname": "dc:identifier",
+    "literal": "d9304ca2-b58a-4b26-b5c9-210950e686c3"
+  },
+  {
+    "type": "PropertyIsNotEqualTo",
+    "propertyname": "dc:identifier",
+    "literal": "aa59d080-dc23-4e26-8d29-d2f8b659cb9f"
+  }
+  ]
+]
+}
+```

@@ -142,7 +142,7 @@ To filter out the properties from the result set you can use "PropertyIsNotEqual
 }
 ```
 
-The following configuration will filter all the datasets which has "gmd:CI_ResponsibleParty" property equal to "Stadt Leipzig, Amt für Geoinformation und Bodenordnung" OR "gmd:organisationName" equal to "Stadt Leipzig, Amt für Geoinformation und Bodenordnung". Not tested.
+The following configuration will filter all the datasets which has "gmd:CI_ResponsibleParty" property equal to "Stadt Leipzig, Amt für Geoinformation und Bodenordnung" OR "gmd:organisationName" equal to "Stadt Leipzig, Amt für Geoinformation und Bodenordnung". THIS ONE DOES NOT WORK! Returns 500 error. Because there are no "gmd:CI_ResponsibleParty" or "gmd:organisationName" properties returned. The query can be formed against "dct:abstract" using "PropertyIsLike" clause though.
 ```
 {
 "constraints": [

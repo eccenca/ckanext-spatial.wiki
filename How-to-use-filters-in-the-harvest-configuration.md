@@ -13,3 +13,27 @@ To filter out only datasets related to Leipzig, specify the following configurat
 ```
 
 ![Harvest Configuration Example](https://dl.dropboxusercontent.com/u/4882345/CkanHarvestConfiguration.png)
+
+The following config will collect all datasets, which (has leipzig in any field AND dct:modified between 2015-03-01 and 2015-03-03) OR (has dresden in any field). On 2015-08-16 (16th August) it resulted to 1861 CSW objects.
+```
+{
+"constraints": [
+  [{
+    "type": "PropertyIsLike",
+    "propertyname": "csw:AnyText",
+    "literal": "*leipzig*"
+  },
+  {
+    "type": "PropertyIsBetween",
+    "propertyname": "dct:modified",
+    "lower": "2015-03-01",
+    "upper": "2015-03-03"
+  }],
+  {
+    "type": "PropertyIsLike",
+    "propertyname": "csw:AnyText",
+    "literal": "*dresden*"
+  }
+]
+}
+```

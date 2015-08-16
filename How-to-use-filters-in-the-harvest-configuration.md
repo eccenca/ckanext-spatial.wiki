@@ -142,4 +142,22 @@ To filter out the properties from the result set you can use "PropertyIsNotEqual
 }
 ```
 
+The following configuration will filter all the datasets which has "gmd:CI_ResponsibleParty" property equal to "Stadt Leipzig, Amt für Geoinformation und Bodenordnung" OR "gmd:organisationName" equal to "Stadt Leipzig, Amt für Geoinformation und Bodenordnung". Not tested.
+```
+{
+"constraints": [
+  {
+    "type": "PropertyIsEqualTo",
+    "propertyname": "gmd:CI_ResponsibleParty",
+    "literal": "Stadt Leipzig, Amt für Geoinformation und Bodenordnung"
+  },
+  {
+    "type": "PropertyIsEqualTo",
+    "propertyname": "gmd:organisationName",
+    "literal": "Stadt Leipzig, Amt für Geoinformation und Bodenordnung"
+  },
+]
+}
+```
+
 The use cases above cover all implement constraints, other possible constraints can be found following the link: [owslib.fes source](https://github.com/geopython/OWSLib/blob/master/owslib/fes.py)

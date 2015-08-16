@@ -1,6 +1,7 @@
 To filter out only datasets related to Leipzig, specify the following configuration:
 
-```{
+```
+{
 "constraints": [
   {
     "type": "PropertyIsLike",
@@ -8,4 +9,5 @@ To filter out only datasets related to Leipzig, specify the following configurat
     "literal": "*leipzig*"
   }
 ]
-}```
+}
+```

@@ -2,7 +2,7 @@ The following configurations are tested against CSW endpoint at: http://www.geom
 
 You have to specify configuration in the "configuration" field, while creating a new harvest job. See the screenshot below.
 ![Harvest Configuration Example](https://dl.dropboxusercontent.com/u/4882345/CkanHarvestConfiguration.png)
-To filter out only datasets related to Leipzig, specify the following configuration:
+To filter out only datasets related to Leipzig, specify the following configuration. On 2015-08-16 (16th August) it resulted in 106 CSW objects.
 
 ```
 {
@@ -16,7 +16,7 @@ To filter out only datasets related to Leipzig, specify the following configurat
 }
 ```
 
-To collect CSW records, which (has leipzig in any field AND dct:modified between 2015-03-01 and 2015-03-03). On 2015-08-16 (16th August) it resulted to 5 CSW objects.
+To collect CSW records, which (has leipzig in any field AND dct:modified between 2015-03-01 and 2015-03-03). On 2015-08-16 (16th August) it resulted in 5 CSW objects.
 ```
 {
 "constraints": [
@@ -35,9 +35,27 @@ To collect CSW records, which (has leipzig in any field AND dct:modified between
 }
 ```
 
+You can also collect CSW records, which (has leipzig in any field OR dct:modified between 2015-03-01 and 2015-03-03). Just remove the square brackets. Square brackets group constraints together, so that both of them should be fulfilled at the same time.
+On 2015-08-16 (16th August) the following config resulted in 122 CSW objects.
+```
+{
+"constraints": [
+  {
+    "type": "PropertyIsLike",
+    "propertyname": "csw:AnyText",
+    "literal": "*leipzig*"
+  },
+  {
+    "type": "PropertyIsBetween",
+    "propertyname": "dct:modified",
+    "lower": "2015-03-01",
+    "upper": "2015-03-03"
+  }
+]
+}
+```
 
-
-The following config will collect all CSW records, which (has leipzig in any field AND dct:modified between 2015-03-01 and 2015-03-03) OR (has dresden in any field). On 2015-08-16 (16th August) it resulted to 1861 CSW objects.
+The following config is more complex and include AND and OR relations. It will collect all CSW records, which (has leipzig in any field AND dct:modified between 2015-03-01 and 2015-03-03) OR (has dresden in any field). On 2015-08-16 (16th August) it resulted in 1861 CSW objects.
 ```
 {
 "constraints": [

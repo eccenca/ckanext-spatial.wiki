@@ -78,3 +78,26 @@ The following config is more complex and include AND and OR relations. It will c
 ]
 }
 ```
+
+To get a specific resource by id, you can use "PropertyIsEqualTo" constraint with "dc:identifier" as "propertyname". The following config will fetch exactly three CSW records:
+```
+{
+"constraints": [
+  {
+    "type": "PropertyIsEqualTo",
+    "propertyname": "dc:identifier",
+    "literal": "4e73fafe-3534-411e-98c7-765d385bd18d"
+  },
+  {
+    "type": "PropertyIsEqualTo",
+    "propertyname": "dc:identifier",
+    "literal": "5c708173-8129-4b9e-a546-1617e251974b"
+  },
+  {
+    "type": "PropertyIsEqualTo",
+    "propertyname": "dc:identifier",
+    "literal": "a9a13167-98ff-4405-bed7-6690db4620c4"
+  }
+]
+}
+```

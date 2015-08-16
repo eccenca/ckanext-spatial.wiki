@@ -103,8 +103,8 @@ To get a specific resource by id, you can use "PropertyIsEqualTo" constraint wit
 ```
 
 To filter by bounding box use the following configuration. We filter Leipzig by the bounding box taken from [http://isithackday.com/geoplanet-explorer/index.php?woeid=671072](geoplanet-explorer). Received 635 out of 2268 CSW records.
-LowerCorner is South-West, the values are "longitude latitude"
-UpperCorner is North-East, the values are "longitude latitude"
++ LowerCorner is South-West, the values are "longitude latitude"
++ UpperCorner is North-East, the values are "longitude latitude"
 ```
 {
 "constraints": [

@@ -102,14 +102,16 @@ To get a specific resource by id, you can use "PropertyIsEqualTo" constraint wit
 }
 ```
 
-To filter by bounding box use the following configuration. Please, be aware that it does not work with the example endpoint (either BBox'es defined incorrectly or CSW engine does not support it). Received 2268 out of 2268 CSW records.
+To filter by bounding box use the following configuration. We filter Leipzig by the bounding box taken from [http://isithackday.com/geoplanet-explorer/index.php?woeid=671072](geoplanet-explorer). Received 635 out of 2268 CSW records.
+LowerCorner is South-West, the values are "longitude latitude"
+UpperCorner is North-East, the values are "longitude latitude"
 ```
 {
 "constraints": [
   {
     "type": "BoundingBox",
-    "LowerCorner": "51.243069, 12.24398",
-    "UpperCorner": "51.450062, 12.55773"
+    "LowerCorner": "12.24398 51.243069",
+    "UpperCorner": "12.55773 51.450062"
   }
 ]
 }
